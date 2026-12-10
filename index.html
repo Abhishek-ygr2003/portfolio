@@ -318,15 +318,15 @@
 
           <article class="project-card card" data-category="ai tools">
             <div class="project-top"><span class="project-kind">Security · Multi-Agent Systems</span><span class="project-mark" aria-hidden="true"><svg class="icon"><use href="#i-shield"/></svg></span></div>
-            <h3>CyberForge CART — Multi-Agent Pentesting Engine</h3>
-            <p>Controlled security-assessment framework for authorised labs, coordinating specialist agents across network, web, and binary testing.</p>
+            <h3>CyberForge CART — Controlled Security Assessment</h3>
+            <p>Python prototype for authorised lab assessments across network, web, and supplied-binary surfaces, built around explicit scope control and evidence-backed findings.</p>
             <ul class="project-highlights">
-              <li><strong>Coordination:</strong> Agents share structured findings through a typed store.</li>
-              <li><strong>Safety:</strong> A fail-closed policy gate constrains assessment actions to authorised scope.</li>
-              <li><strong>Reporting:</strong> Findings are organised into PTES-aligned reports with verification status.</li>
+              <li><strong>Scope:</strong> An operator-approved scope manifest and fail-closed policy gate deny out-of-scope actions.</li>
+              <li><strong>Assessment:</strong> Three specialist workers feed candidate findings through a verification step before reporting.</li>
+              <li><strong>Evidence:</strong> Audit-backed findings appear in PTES-aligned reports with evidence and attack-path context.</li>
             </ul>
             <ul class="chip-cloud"><li>Python</li><li>Multi-Agent</li><li>PTES</li><li>pytest</li><li>ruff</li></ul>
-            <p class="project-metric">3 attack surfaces · fail-closed policy gate · verified findings</p>
+            <p class="project-metric">3 assessment surfaces · 43 unit tests · fail-closed scope gate</p>
             <div class="repo-links"><a href="https://github.com/Abhishek-ygr2003/CyberForge_CART" target="_blank" rel="noopener">View repo <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></div>
           </article>
 
@@ -377,12 +377,12 @@
             <h3>OrchestrAI — Event-Driven CI/CD Pipeline</h3>
             <p>Team-built CI/CD system that coordinates specialised agents and exposes pipeline progress in a dashboard.</p>
             <ul class="project-highlights">
-              <li><strong>Architecture:</strong> Lint, test, build, and security agents communicate asynchronously over Apache Kafka.</li>
+              <li><strong>Architecture:</strong> Four sequential CI stages (lint, test, build, security) communicate asynchronously over Kafka, with dependencies, retries, and timeouts.</li>
               <li><strong>Operations:</strong> Docker Compose and GitHub webhooks connect the services to a React monitoring dashboard.</li>
-              <li><strong>Model work:</strong> Prepared a 15,000-sample dataset and fine-tuned CodeT5+ for the lint agent.</li>
+              <li><strong>Model work:</strong> Fine-tuned CodeT5+ on 5,000 training and 1,000 validation examples; best validation perplexity was 2.92 over 3 epochs.</li>
             </ul>
             <ul class="chip-cloud"><li>Python</li><li>Kafka</li><li>Docker</li><li>React</li><li>CodeT5+</li></ul>
-            <p class="project-metric">Validation perplexity 2.92 · 15k samples prepared</p>
+            <p class="project-metric">4 CI stages · 5k training / 1k validation · best validation perplexity 2.92</p>
             <div class="repo-links">
               <a href="https://github.com/Abhishek-ygr2003/Agentic-AI-Powered-Self-Healing-CI-CD-Pipeline" target="_blank" rel="noopener">Pipeline repo <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
               <a href="https://github.com/Abhishek-ygr2003/codet5-fine-tuned-analyzer" target="_blank" rel="noopener">CodeT5+ repo <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
