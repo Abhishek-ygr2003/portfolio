@@ -14,6 +14,7 @@
       var use = themeIcon.querySelector('use');
       if (use) use.setAttribute('href', dark ? '#i-sun' : '#i-moon');
       toggle.setAttribute('aria-pressed', String(dark));
+      toggle.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
     }
   }
   syncToggleIcon();
@@ -32,6 +33,7 @@
   function setMenuState(open) {
     if (!menuBtn || !nav) return;
     nav.classList.toggle('open', open);
+    document.body.classList.toggle('menu-open', open);
     menuBtn.setAttribute('aria-expanded', String(open));
     var use = menuIcon && menuIcon.querySelector('use');
     if (use) use.setAttribute('href', open ? '#i-close' : '#i-menu');
@@ -42,6 +44,20 @@
     });
     nav.addEventListener('click', function (e) {
       if (e.target.closest('a')) setMenuState(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && nav.classList.contains('open')) {
+        setMenuState(false);
+        menuBtn.focus();
+      }
+    });
+    document.addEventListener('click', function (e) {
+      if (!nav.classList.contains('open')) return;
+      if (nav.contains(e.target) || menuBtn.contains(e.target)) return;
+      setMenuState(false);
+    });
+    window.addEventListener('resize', function () {
+      if (window.innerWidth > 760 && nav.classList.contains('open')) setMenuState(false);
     });
   }
 
@@ -86,11 +102,16 @@
       var active = t === tab;
       t.classList.toggle('active', active);
       t.setAttribute('aria-selected', String(active));
+      t.tabIndex = active ? 0 : -1;
     });
     document.querySelectorAll('.tab-pane').forEach(function (pane) {
-      pane.classList.toggle('active', pane.id === tab.dataset.tab);
+      var show = pane.id === tab.dataset.tab;
+      pane.classList.toggle('active', show);
+      pane.hidden = !show;
+      pane.setAttribute('aria-hidden', String(!show));
     });
   }
+  if (tabs.length) activateTab(tabs[0]);
   tabs.forEach(function (tab, idx) {
     tab.addEventListener('click', function () { activateTab(tab); });
     tab.addEventListener('keydown', function (e) {
@@ -108,7 +129,11 @@
   var noResults = document.getElementById('noResults');
   filters.forEach(function (btn) {
     btn.addEventListener('click', function () {
-      filters.forEach(function (b) { b.classList.toggle('active', b === btn); });
+      filters.forEach(function (b) {
+        var on = b === btn;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-pressed', String(on));
+      });
       var value = btn.dataset.filter;
       var visible = 0;
       cards.forEach(function (card) {
