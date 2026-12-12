@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://abhishekyadav.me/sitemap.xml
+Sitemap: https://abhishekyadav.app/sitemap.xml

@@ -3,7 +3,7 @@
 Personal portfolio of **Abhishek Yadav GR** (Data & Software Engineer).
 Dependency-free static site: plain HTML, CSS, and JavaScript, no build step.
 
-Live at **https://abhishekyadav.me**
+Live at **https://abhishekyadav.app**
 
 ## Run it locally
 
@@ -21,7 +21,7 @@ python -m http.server 8000
 
 ## Deploy
 
-Hosted on Vercel with the custom domain `abhishekyadav.me`.
+Hosted on Vercel with the custom domain `abhishekyadav.app`.
 The repository is connected to the Vercel project, so a push to `main` deploys.
 Framework preset: *Other*, no build command, publish directory: `.` (root).
 
